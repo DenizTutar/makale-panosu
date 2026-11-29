@@ -1,0 +1,65 @@
+# Makale panosu ayarları. Bu dosyayı düzenlemek için kod bilmek gerekmez.
+# Değişiklikten sonra GitHub'da kaydet ("Commit changes"); toplama kendiliğinden yeniden çalışır.
+
+# Kaç günlük makale tutulur. Daha eskiler panodan düşer.
+history_days: 30
+
+# Her çalıştırmada son başarılı taramadan bu kadar gün geriye bakılır. arXiv'de bir gönderinin
+# yayına çıkması 1-4 gün, bazen daha uzun sürebiliyor; bu pay geç çıkan makaleleri yakalar.
+# Aynı makale iki kez gelirse tek kayıt olarak kalır.
+lookback_days: 10
+
+# Bir kaynağın son başarılı taraması bundan eskiyse sayfa kırmızı uyarı gösterir.
+# Toplama günde bir kez çalışır; GitHub zamanlanmış işleri bazen gecikmeli başlattığı için 2 saat pay var.
+stale_after_hours: 26
+
+# Alanlar. Her alanın bir adı ve en az bir kaynağı olur:
+#   arxiv:        categories listesindeki arXiv kategorilerinden herhangi birinde yer alan TÜM yeni makaleler
+#                 (kategori listesi: https://arxiv.org/category_taxonomy)
+#   biorxiv:      bioRxiv'deki yeni makaleler; categories verilmezse hepsi (ör. [bioinformatics, genomics])
+#   huggingface:  Hugging Face Daily Papers'ta topluluğun öne çıkardığı popüler yapay zekâ makaleleri;
+#                 categories verilirse yalnızca o arXiv kategorilerindekiler;
+#                 min_upvotes verilirse yalnızca en az o kadar oy alanlar (oylar günler içinde artar;
+#                 eşiği sonradan geçen makale de lookback_days süresince yakalanır)
+# İsteğe bağlı:
+#   include: başlığında ya da özetinde bunlardan en az biri geçenler alınır
+#   exclude: bunlardan biri geçenler atılır
+#   Kelimeler büyük/küçük harfe duyarsızdır ve kelime başından eşleşir ("transformer", "transformers"ı da yakalar).
+#
+# NOT: Matematik, biyoloji ve bilgisayar bilimi için aşağıdaki kategori ve kelimeler başlangıç önerisidir.
+# İlgi alanına göre değiştir.
+
+fields:
+  - name: Yapay zekâ
+    huggingface:
+      min_upvotes: 10
+
+  - name: Derin öğrenme
+    huggingface:
+      categories: [cs.LG, stat.ML, cs.NE]
+      min_upvotes: 10
+
+  # Bilgisayar bilimi (yapay zekâ dışı), sayfada ayrı ayrı süzülebilsin diye üç alana bölündü.
+  - name: Yazılım mühendisliği
+    arxiv:
+      categories: [cs.SE]
+
+  - name: Programlama dilleri
+    arxiv:
+      categories: [cs.PL]
+
+  - name: İnsan-bilgisayar etkileşimi
+    arxiv:
+      categories: [cs.HC]
+
+  - name: Matematik
+    arxiv:
+      categories: [math.OC, math.ST, math.PR, math.NA]
+    include: [neural network, deep learning, machine learning, reinforcement learning, transformer]
+
+  - name: Biyoloji
+    arxiv:
+      categories: [q-bio.BM, q-bio.CB, q-bio.GN, q-bio.MN, q-bio.NC, q-bio.OT, q-bio.PE, q-bio.QM, q-bio.SC, q-bio.TO]
+    biorxiv:
+      categories: [bioinformatics, neuroscience]
+    include: [deep learning, machine learning, neural network, language model, foundation model]

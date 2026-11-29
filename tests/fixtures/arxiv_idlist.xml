@@ -1,0 +1,304 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/1c9sCF+4TSJF5AANC2b22whVlFE</id>
+  <title>arXiv Query: search_query=&amp;id_list=2611.34051,2611.34232&amp;start=0&amp;max_results=10</title>
+  <updated>2026-11-29T10:55:34Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=&amp;start=0&amp;max_results=10&amp;id_list=2611.34051,2611.34232" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>10</opensearch:itemsPerPage>
+  <opensearch:totalResults>2</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2611.34232v1</id>
+    <title>OS-Omni: Benchmarking Generalist Computer-Using Agents on Long-Horizon Workflows Across Platforms</title>
+    <updated>2026-11-25T11:55:12Z</updated>
+    <link href="https://arxiv.org/abs/2611.34232v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.34232v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Computer-using agents are increasingly expected to complete realistic user goals rather than isolated GUI actions. However, existing benchmarks typically isolate web, mobile, or desktop environments, leaving it unclear whether a single generalist agent can execute long-horizon workflows that span multiple operating systems and persistent application states. We introduce OS-Omni, a live cross-platform benchmark and execution environment for evaluating computer-using agents across Windows, Ubuntu, macOS, iOS, Android, and Web environments. OS-Omni is released in versioned waves of 300 tasks each; this paper focuses on the first release, v1, which contains 48 tasks per platform and 12 cross-platform workflows that pair a desktop with an Android phone. OS-Omni provides reproducible initialization, platform-specific adapters, trajectory logging, and executable final-state evaluators, and includes controlled service-backed applications for workflows involving account, cart, budget, calendar, message, and other persistent state. Human studies show that OS-Omni tasks require 67.54 interaction steps, substantially exceeding OSWorld references of 15.0 steps. On v1, the strongest evaluated agent, Claude Opus 5.5, reaches 68.5% average success, trailing the 77.3% human reference by 8.8 points; the gap is uneven across platforms, with frontier models exceeding humans on Linux but trailing them by more than 25 points on iOS and macOS. These results indicate that current agents remain far from platform-robust, long-horizon computer use, especially when success requires sustained state tracking and durable final-state changes.</summary>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-25T11:55:12Z</published>
+    <arxiv:comment>NeurIPS 2026</arxiv:comment>
+    <arxiv:primary_category term="cs.CV"/>
+    <author>
+      <name>Hui Shen</name>
+    </author>
+    <author>
+      <name>Yunta Hsieh</name>
+    </author>
+    <author>
+      <name>Jianing Ma</name>
+    </author>
+    <author>
+      <name>Zhuoran Yin</name>
+    </author>
+    <author>
+      <name>Zhuhan Bao</name>
+    </author>
+    <author>
+      <name>Ziyuan Liu</name>
+    </author>
+    <author>
+      <name>Qi Han</name>
+    </author>
+    <author>
+      <name>Xiuqi Xu</name>
+    </author>
+    <author>
+      <name>Xianbang Wang</name>
+    </author>
+    <author>
+      <name>Wenhao Chai</name>
+    </author>
+    <author>
+      <name>Sihan Xu</name>
+    </author>
+    <author>
+      <name>Chenyang Zhao</name>
+    </author>
+    <author>
+      <name>Yanheng Shang</name>
+    </author>
+    <author>
+      <name>Dongfu Jiang</name>
+    </author>
+    <author>
+      <name>Rui Sun</name>
+    </author>
+    <author>
+      <name>Xingzhi Li</name>
+    </author>
+    <author>
+      <name>Chenqi Yin</name>
+    </author>
+    <author>
+      <name>Zesen Zhao</name>
+    </author>
+    <author>
+      <name>Boyuan Zheng</name>
+    </author>
+    <author>
+      <name>Jisen Li</name>
+    </author>
+    <author>
+      <name>Xiaoxia Wu</name>
+    </author>
+    <author>
+      <name>Ruoyan Zhang</name>
+    </author>
+    <author>
+      <name>Ruiyao Liu</name>
+    </author>
+    <author>
+      <name>Jing Xiong</name>
+    </author>
+    <author>
+      <name>He Xiao</name>
+    </author>
+    <author>
+      <name>Nan Zheng</name>
+    </author>
+    <author>
+      <name>Hangxiang Chen</name>
+    </author>
+    <author>
+      <name>Shengyang Tao</name>
+    </author>
+    <author>
+      <name>Deyang Luorong</name>
+    </author>
+    <author>
+      <name>Yifeng Liu</name>
+    </author>
+    <author>
+      <name>Jingxuan Zhang</name>
+    </author>
+    <author>
+      <name>Chaofan Tao</name>
+    </author>
+    <author>
+      <name>Yuren Wang</name>
+    </author>
+    <author>
+      <name>Jiaqi Mo</name>
+    </author>
+    <author>
+      <name>Rui Hu</name>
+    </author>
+    <author>
+      <name>Xing Wei</name>
+    </author>
+    <author>
+      <name>Xiaofeng Liu</name>
+    </author>
+    <author>
+      <name>Xin Xu</name>
+    </author>
+    <author>
+      <name>Han Wu</name>
+    </author>
+    <author>
+      <name>Mengyao Wen</name>
+    </author>
+    <author>
+      <name>Guobin Zhang</name>
+    </author>
+    <author>
+      <name>Shatong Zhu</name>
+    </author>
+    <author>
+      <name>Hei Ting Una Chan</name>
+    </author>
+    <author>
+      <name>Sicheng Chen</name>
+    </author>
+    <author>
+      <name>Kai Zhang</name>
+    </author>
+    <author>
+      <name>Mengkang Hu</name>
+    </author>
+    <author>
+      <name>Zhongwei Wan</name>
+    </author>
+    <author>
+      <name>Xin Wang</name>
+    </author>
+    <author>
+      <name>Chuanyang Zheng</name>
+    </author>
+    <author>
+      <name>Ziheng Zhang</name>
+    </author>
+    <author>
+      <name>Hengyuan Zhang</name>
+    </author>
+    <author>
+      <name>Zunhai Su</name>
+    </author>
+    <author>
+      <name>Kanzhi Cheng</name>
+    </author>
+    <author>
+      <name>Dehan Kong</name>
+    </author>
+    <author>
+      <name>Yian Wang</name>
+    </author>
+    <author>
+      <name>Hanrong Zhang</name>
+    </author>
+    <author>
+      <name>Jiawei Lu</name>
+    </author>
+    <author>
+      <name>Yifan Zhang</name>
+    </author>
+    <author>
+      <name>Junnan Li</name>
+    </author>
+    <author>
+      <name>Changyi Yang</name>
+    </author>
+    <author>
+      <name>Jintao Qu</name>
+    </author>
+    <author>
+      <name>Wenyao Gao</name>
+    </author>
+    <author>
+      <name>Jiaxuan Luo</name>
+    </author>
+    <author>
+      <name>Jiaxin Deng</name>
+    </author>
+    <author>
+      <name>Yuhao Chen</name>
+    </author>
+    <author>
+      <name>Xuesong Ye</name>
+    </author>
+    <author>
+      <name>Jingwen Gu</name>
+    </author>
+    <author>
+      <name>Yichi Zhang</name>
+    </author>
+    <author>
+      <name>Qun Lou</name>
+    </author>
+    <author>
+      <name>Shen Yan</name>
+    </author>
+    <author>
+      <name>Ben Athiwaratkun</name>
+    </author>
+    <author>
+      <name>Qiushi Sun</name>
+    </author>
+    <author>
+      <name>Mi Zhang</name>
+    </author>
+    <author>
+      <name>Ping Luo</name>
+    </author>
+    <author>
+      <name>Wenhu Chen</name>
+    </author>
+    <author>
+      <name>Ngai Wong</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2611.34051v1</id>
+    <title>Stable Gated DeltaNet-2: Understanding and Mitigating Recurrent State Instability</title>
+    <updated>2026-11-25T09:30:49Z</updated>
+    <link href="https://arxiv.org/abs/2611.34051v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.34051v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Linear attention offers an efficient solution for long-sequence modeling via linear complexity and fixed-size recurrent states. Gated DeltaNet-2 (GDN-2) introduces independent channel-wise control over erasure and writing, enhancing state-update expressiveness and in-context retrieval, yet it suffers from training failures during long-context training. We trace these failures to the asymmetry between reading and modification directions during erasure, which yields non-normal erase operators whose directional gains accumulate across tokens, triggering exponential state growth even without new writes. To resolve this, we propose \model{}, employing symmetric erasure to ensure non-expansive state propagation and decay-regulated residual writing to preserve writing flexibility. Theoretically, we establish an $O(\sqrt{T})$ upper bound on recurrent state growth while retaining chunkwise parallel computation. Experiments on ~1.6B parameter models show that \model{} achieves stable training alongside improved long-context retrieval. Compared to GDN-2, it boosts the 128K average RULER score by 6.80 points in the recurrent setting and average accuracy across nine downstream tasks by 0.62 points in the hybrid setting.</summary>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-25T09:30:49Z</published>
+    <arxiv:primary_category term="cs.CL"/>
+    <author>
+      <name>Xichong Zhang</name>
+    </author>
+    <author>
+      <name>Xixuan Hao</name>
+    </author>
+    <author>
+      <name>Zhichen Liu</name>
+    </author>
+    <author>
+      <name>Le Zhou</name>
+    </author>
+    <author>
+      <name>Zeyu Zhang</name>
+    </author>
+    <author>
+      <name>Boyu Chen</name>
+    </author>
+    <author>
+      <name>Mingfei Lu</name>
+    </author>
+    <author>
+      <name>Zehao Lin</name>
+    </author>
+    <author>
+      <name>Bo Tang</name>
+    </author>
+    <author>
+      <name>Yonggang Zhang</name>
+    </author>
+    <author>
+      <name>Linyun Liu</name>
+    </author>
+    <author>
+      <name>Feiyu Xiong</name>
+    </author>
+    <author>
+      <name>Jianlin Su</name>
+    </author>
+    <author>
+      <name>Zhiyu Li</name>
+    </author>
+  </entry>
+</feed>

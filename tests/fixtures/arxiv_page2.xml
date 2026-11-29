@@ -1,0 +1,99 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/4pvCnlXx73xXLBuJjHN2g+iI/bk</id>
+  <title>arXiv Query: search_query=(cat:cs.PL OR cat:cs.SE) AND submittedDate:"202611200000 TO 202611212359"&amp;id_list=&amp;start=3&amp;max_results=3</title>
+  <updated>2026-11-29T10:55:25Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=(cat:cs.PL+OR+cat:cs.SE)+AND+submittedDate:%22202611200000+TO+202611212359%22&amp;start=3&amp;max_results=3&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>3</opensearch:itemsPerPage>
+  <opensearch:totalResults>49</opensearch:totalResults>
+  <opensearch:startIndex>3</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2611.29004v1</id>
+    <title>Consumer-Time Validity in Stateful AI Runtimes: Verifying Recovered State and Deferred Authority</title>
+    <updated>2026-11-21T19:31:58Z</updated>
+    <link href="https://arxiv.org/abs/2611.29004v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.29004v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Stateful LLM serving engines and agent runtimes reuse execution state and deferred permissions across components and sessions. A cancellation, rollback, or approval is recorded by one component and relied on by another, and recording it does not make the later use valid: a downstream consumer may read state or dispatch an action whose identity, production status, allocation, or target revision has since changed. We call the missing check consumer-time validity and separate two forms. State validity governs what a consumer reads. On vLLM with LMCache, an interrupted KV load leaves unwritten blocks indexed, and a host-only counter rewind desynchronizes the GPU position, so a second tenant generates a schema-valid tool call naming the wrong tenant in 10/10 native-fault runs; the call is recorded and not executed. Authority freshness governs what a consumer executes: on a multi-session approval runtime, an unrevoked deferred grant overwrote a newer revision in one admitted live execution. Output equality cannot test state validity: a fault-free run diverges at token 30 through BF16 batching alone while attended-KV digests match. We therefore specify consumer-bound recovery contracts that, for state recovery, jointly require exclusion, retention, and task completion, and an admissible-witness standard realized as a GPU-free offline trace verifier over scheduler metadata and persisted tool artifacts. On recorded traces the verifier agrees with the reference verdicts in 42/42 frozen GPU-matrix scenarios. An allocation-aware repair satisfies 7/7 triggered vLLM fault predicates on a pinned scheduler-case matrix, where upstream PR 61769 satisfies 2/7, and revision-bound dispatch blocks all 160 deterministic conflicting overwrites in a separate dispatcher cohort. Recovery must be checked where state and authority are consumed, with evidence bound to the consuming request.</summary>
+    <category term="cs.CR" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.SE" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-21T19:31:58Z</published>
+    <arxiv:comment>32 pages, 5 figures, 18 tables</arxiv:comment>
+    <arxiv:primary_category term="cs.CR"/>
+    <author>
+      <name>Guijia Zhang</name>
+    </author>
+    <author>
+      <name>Huihao Jing</name>
+    </author>
+    <author>
+      <name>Bing Li</name>
+    </author>
+    <author>
+      <name>Shing-Chi Cheung</name>
+    </author>
+    <author>
+      <name>Harry Yang</name>
+    </author>
+    <author>
+      <name>Ziqi Zhang</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2611.28996v1</id>
+    <title>"What Should I Do?" Guidelines for Responsibly Integrating AI in Software Engineering</title>
+    <updated>2026-11-21T19:14:10Z</updated>
+    <link href="https://arxiv.org/abs/2611.28996v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.28996v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Speculations abound about the "right" ways for developers to integrate AI into their software engineering (SE) work, but the evidence that exists is sparse and contradictory. Yet, developers are held responsible for the products they ship with (or without) AI's help, so they need to integrate AI in responsible ways. To address this gap, we conducted a two-phase, large-scale investigation with 1,118 developers at Microsoft, GitHub, and Pfizer. In Phase 1, we surveyed 860 developers at Microsoft on where they sought and resisted AI support in their daily work, and from their accounts, synthesized 35 developer-facing guidelines: 29 across five categories of SE work and 6 cross-cutting ones. A year later, as AI capabilities and developers' experiences co-evolved, we validated them in Phase 2 with 258 developers in technology (Microsoft, GitHub) and biopharmaceutical (Pfizer) domains. Developers in our study found the guidelines clearly worded (92%) and relevant to their work (91%), and most wanted to adopt them in their own work (89%). We also report how developers described operationalizing these guidelines in practice: using AI to refine their craft and delegate verifiable work, while keeping judgment and accountability for themselves. For relationship-centric work, endorsement varied with developers' domain and their SE and AI experience. Overall, we offer concrete advice from in-the-trenches developers to other in-the-trenches developers, and a shared vocabulary that engineering teams can adopt to integrate AI well in their work.</summary>
+    <category term="cs.SE" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.HC" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-21T19:14:10Z</published>
+    <arxiv:primary_category term="cs.SE"/>
+    <author>
+      <name>Rudrajit Choudhuri</name>
+    </author>
+    <author>
+      <name>Fatima A. Moussaoui</name>
+    </author>
+    <author>
+      <name>Carmen Badea</name>
+    </author>
+    <author>
+      <name>Christian Bird</name>
+    </author>
+    <author>
+      <name>Jenna L. Butler</name>
+    </author>
+    <author>
+      <name>Brian Houck</name>
+    </author>
+    <author>
+      <name>Margaret Burnett</name>
+    </author>
+    <author>
+      <name>Anita Sarma</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2611.28957v1</id>
+    <title>Micro Operational Robustness of LLMs on Code Generation</title>
+    <updated>2026-11-21T17:48:23Z</updated>
+    <link href="https://arxiv.org/abs/2611.28957v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.28957v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>It is now common practice in software development for large language models (LLMs) to be used to generate program code. It is desirable to evaluate the robustness of LLMs for this usage. This paper is concerned in particular with how sensitive LLMs are to variations in descriptions of the coding tasks. However, existing techniques for evaluating this robustness are unsuitable for code generation because the input data space of natural language (NL) descriptions is discrete and sparse. To address this problem, we propose a robustness evaluation method called scenario domain analysis, which aims to find the expected minimal change in the NL descriptions of coding tasks that would cause the LLMs to produce incorrect outputs. We have formally proved the theoretical properties of the method and also conducted extensive experiments to evaluate the robustness of four state-of-the-art LLMs: Gemini-pro, Codex, Llamma2 and Falcon 7B, and have found that we are able to rank these with confidence from best to worst. Moreover, we have also studied how robustness varies in different scenarios, including the variations with the topic of the coding task and with the complexity of its sample solution, and found that robustness is lower for more complex tasks and also lower for more advanced topics, such as multi-threading and data structures.</summary>
+    <category term="cs.SE" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-21T17:48:23Z</published>
+    <arxiv:primary_category term="cs.SE"/>
+    <author>
+      <name>Debalina Ghosh Paul</name>
+    </author>
+    <author>
+      <name>Hong Zhu</name>
+    </author>
+    <author>
+      <name>Ian Bayley</name>
+    </author>
+  </entry>
+</feed>

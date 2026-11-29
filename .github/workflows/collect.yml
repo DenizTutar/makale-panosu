@@ -1,0 +1,103 @@
+name: Makaleleri topla ve yayınla
+
+on:
+  schedule:
+    - cron: "17 4 * * *"   # her gün 04:17 UTC (07:17 Türkiye). Tam saat başları GitHub'da en yoğun anlar.
+  workflow_dispatch: {}      # Actions sekmesinden elle çalıştırma
+  push:
+    branches: [main]
+    paths: [config.yaml, index.html, "collector/**", ".github/workflows/collect.yml"]
+
+concurrency:
+  group: collect
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write        # data/papers.json'u repoya geri yazmak için
+    outputs:
+      collect_ok: ${{ steps.collect.outcome == 'success' }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main   # kuyrukta bekleyen bir çalıştırma da önceki çalıştırmanın veri commit'inden başlasın
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Bağımlılıkları kur
+        run: pip install -r requirements.txt
+
+      - name: Testler
+        run: python -m unittest discover -s tests -t .
+
+      - name: Topla
+        id: collect
+        continue-on-error: true   # bir kaynak bozuksa da diğerlerinin verisi kaydedilsin; iş sonda yine kırmızı olur
+        run: python -m collector
+
+      - name: Sayfayı hazırla
+        # git işlemlerinden ÖNCE kopyalanır: aşağıda bir çakışma olsa bile yayınlanan dosya sağlam kalır.
+        if: always() && hashFiles('data/papers.json') != ''
+        run: |
+          python -c "import json; json.load(open('data/papers.json', encoding='utf-8'))"
+          mkdir -p _site/data
+          cp index.html _site/
+          cp data/papers.json _site/data/
+
+      - name: Veriyi repoya kaydet
+        if: always() && hashFiles('data/papers.json') != ''
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/papers.json
+          if git diff --cached --quiet; then
+            echo "Değişiklik yok."
+          else
+            git commit -m "Veri: $(date -u +%Y-%m-%dT%H:%MZ)"
+            if ! git pull --rebase origin main; then
+              git rebase --abort
+              echo "::error::Veri commit'i main ile çakıştı; bu çalıştırmanın verisi repoya yazılmadı (yayınlanan sayfa yine güncel)."
+              exit 1
+            fi
+            git push origin HEAD:main
+          fi
+
+      - uses: actions/upload-pages-artifact@v4
+        if: always() && hashFiles('_site/index.html') != ''
+        with:
+          path: _site
+
+  deploy:
+    needs: collect
+    if: always() && needs.collect.result != 'cancelled'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
+
+  result:
+    # Toplama başarısızsa çalıştırma kırmızı görünür ve GitHub e-posta gönderir.
+    needs: [collect, deploy]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Toplama sonucu
+        run: |
+          if [ "${{ needs.collect.outputs.collect_ok }}" != "true" ] || [ "${{ needs.collect.result }}" != "success" ]; then
+            echo "::error::Toplama başarısız oldu. 'collect' işinin 'Topla' adımındaki HATA satırlarına bakın. Mevcut veri korundu."
+            exit 1
+          fi
+          if [ "${{ needs.deploy.result }}" != "success" ]; then
+            echo "::error::Sayfa yayınlanamadı."
+            exit 1
+          fi

@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Makale Panosu</title>
+<meta name="color-scheme" content="light dark">
+<style>
+  :root {
+    --bg: #f7f7f5; --surface: #ffffff; --text: #1d1d1b; --muted: #66665f; --line: #e3e2dc;
+    --accent: #2457c5; --accent-soft: #e6edfb; --new: #b8420f; --new-soft: #fdebe2;
+    --warn-bg: #fff1f0; --warn-line: #e5484d; --warn-text: #8c1d18; --ok: #2f7d46;
+    --chip: #efeee9; --radius: 10px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #141413; --surface: #1d1d1b; --text: #ecebe6; --muted: #a3a29b; --line: #34332f;
+      --accent: #8fb0ff; --accent-soft: #1f2a44; --new: #ff9b6b; --new-soft: #3a2116;
+      --warn-bg: #3b1513; --warn-line: #e5484d; --warn-text: #ffb4ae; --ok: #6cc58a; --chip: #2a2926;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #141413; --surface: #1d1d1b; --text: #ecebe6; --muted: #a3a29b; --line: #34332f;
+    --accent: #8fb0ff; --accent-soft: #1f2a44; --new: #ff9b6b; --new-soft: #3a2116;
+    --warn-bg: #3b1513; --warn-line: #e5484d; --warn-text: #ffb4ae; --ok: #6cc58a; --chip: #2a2926;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  a { color: var(--accent); }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 0 16px; }
+  header { padding: 24px 0 8px; display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+  header h1 { font-size: 1.5rem; margin: 0; letter-spacing: -0.01em; }
+  header .sub { color: var(--muted); font-size: .9rem; flex: 1; }
+  button { font: inherit; color: inherit; background: var(--surface); border: 1px solid var(--line);
+    border-radius: 8px; padding: 6px 10px; cursor: pointer; }
+  button:hover { border-color: var(--muted); }
+  button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  .banner { border: 1px solid var(--warn-line); background: var(--warn-bg); color: var(--warn-text);
+    border-radius: var(--radius); padding: 12px 14px; margin: 12px 0; font-weight: 500; }
+  .banner ul { margin: 6px 0 0; padding-left: 20px; font-weight: 400; }
+
+  .controls { position: sticky; top: 0; z-index: 5; background: var(--bg); padding: 10px 0; border-bottom: 1px solid var(--line); }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .row + .row { margin-top: 8px; }
+  input[type=search] { flex: 1 1 240px; min-width: 0; font: inherit; color: var(--text); background: var(--surface);
+    border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; }
+  select { font: inherit; color: var(--text); background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 7px 8px; }
+  .chip { border-radius: 999px; padding: 4px 12px; background: var(--chip); border-color: transparent; font-size: .9rem; }
+  .chip[aria-pressed="true"] { background: var(--accent); color: var(--surface); }
+  .count { color: var(--muted); font-size: .9rem; margin-left: auto; }
+
+  .day { margin: 22px 0 6px; font-size: .95rem; color: var(--muted); font-weight: 600; display: flex; gap: 8px; }
+  .day span { font-weight: 400; }
+  .paper { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; margin: 8px 0; }
+  .paper.read { opacity: .6; }
+  .paper h2 { font-size: 1.04rem; line-height: 1.35; margin: 0 0 4px; }
+  .paper h2 a { color: var(--text); text-decoration: none; }
+  .paper h2 a:hover { text-decoration: underline; }
+  .authors { color: var(--muted); font-size: .9rem; overflow-wrap: anywhere; }
+  .meta { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 8px 0 0; font-size: .82rem; }
+  .tag { background: var(--accent-soft); color: var(--accent); border-radius: 999px; padding: 1px 9px; }
+  .src { color: var(--muted); }
+  .badge-new { background: var(--new-soft); color: var(--new); border-radius: 999px; padding: 1px 9px; font-weight: 600; }
+  .badge-later { background: var(--chip); border-radius: 999px; padding: 1px 9px; }
+  .up { color: var(--new); font-weight: 600; }
+  details { margin-top: 8px; }
+  summary { cursor: pointer; color: var(--accent); font-size: .9rem; width: fit-content; }
+  .abstract { margin: 8px 0 0; font-size: .94rem; overflow-wrap: anywhere; }
+  .actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 10px; font-size: .9rem; }
+  .actions a { margin-right: 4px; }
+  .actions button { font-size: .85rem; padding: 4px 9px; }
+  .actions button[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+  .more { display: block; margin: 16px auto; }
+  .empty { color: var(--muted); padding: 32px 0; text-align: center; }
+
+  footer { margin: 32px 0 40px; border-top: 1px solid var(--line); padding-top: 14px; font-size: .88rem; color: var(--muted); }
+  footer table { border-collapse: collapse; width: 100%; }
+  footer th, footer td { text-align: left; padding: 6px 8px 6px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+  footer td.stale { color: var(--warn-text); font-weight: 600; }
+  footer td.fresh { color: var(--ok); }
+  footer td.err { color: var(--warn-text); font-size: .8rem; overflow-wrap: anywhere; }
+  .banner li { overflow-wrap: anywhere; }
+  .table-wrap { overflow-x: auto; }
+  @media (max-width: 560px) {
+    header h1 { font-size: 1.3rem; flex: 1; }
+    header .sub { order: 3; flex-basis: 100%; }
+    .controls { position: static; }  /* on a phone a sticky filter bar would eat a third of the screen */
+    .paper { padding: 12px; }
+    .count { width: 100%; margin-left: 0; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Makale Panosu</h1>
+    <div class="sub" id="sub">Yükleniyor…</div>
+    <button id="theme" type="button" aria-label="Temayı değiştir">◐ Tema</button>
+  </header>
+  <div id="banner"></div>
+  <div class="controls">
+    <div class="row">
+      <input type="search" id="q" placeholder="Başlık, özet veya yazarda ara" aria-label="Ara">
+      <select id="status" aria-label="Duruma göre süz">
+        <option value="all">Hepsi</option>
+        <option value="new">Yeni</option>
+        <option value="unread">Okunmamış</option>
+        <option value="later">Sonra oku</option>
+        <option value="read">Okudum</option>
+      </select>
+      <button id="seen" type="button" title="Şu anki 'yeni' işaretlerini kaldırır">Hepsini gördüm</button>
+    </div>
+    <div class="row" id="fields" role="group" aria-label="Alan filtresi"></div>
+  </div>
+  <main id="list" aria-live="polite"></main>
+  <footer id="footer"></footer>
+</div>
+<script>
+(function () {
+  "use strict";
+  var SOURCE_LABEL = { arxiv: "arXiv", biorxiv: "bioRxiv", huggingface: "Hugging Face Daily Papers" };
+  var PAGE = 200;
+
+  // ---- browser storage (wrapped: private windows may refuse it) ----
+  function load(key, fallback) {
+    try { var v = localStorage.getItem(key); return v ? JSON.parse(v) : fallback; } catch (e) { return fallback; }
+  }
+  function save(key, value) { try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) {} }
+
+  // ---- theme ----
+  var root = document.documentElement;
+  var theme = load("mp.theme", null);
+  if (theme) root.setAttribute("data-theme", theme);
+  document.getElementById("theme").addEventListener("click", function () {
+    var dark = root.getAttribute("data-theme") === "dark" ||
+      (!root.getAttribute("data-theme") && matchMedia("(prefers-color-scheme: dark)").matches);
+    theme = dark ? "light" : "dark";
+    root.setAttribute("data-theme", theme);
+    save("mp.theme", theme);
+  });
+
+  // ---- "new since last visit": a visit ends after an hour away, so reloading keeps the marks ----
+  var nowIso = new Date().toISOString();
+  var visit = load("mp.visit", null);
+  if (!visit) visit = { seen: nowIso, current: nowIso };
+  else if (Date.now() - Date.parse(visit.current) > 3600 * 1000) visit = { seen: visit.current, current: nowIso };
+  else visit.current = nowIso;
+  save("mp.visit", visit);
+
+  var marks = load("mp.marks", {});   // id -> "read" | "later"
+  var state = { q: "", status: "all", fields: [], shown: PAGE };
+  var data = null, papers = [];
+
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function fmtDay(d) {
+    return new Date(d + "T12:00:00Z").toLocaleDateString("tr-TR", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+  }
+  function fmtTime(iso) {
+    return new Date(iso).toLocaleString("tr-TR", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+  }
+  function ago(iso) {
+    var h = (Date.now() - Date.parse(iso)) / 3600000;
+    if (h < 1) return Math.max(1, Math.round(h * 60)) + " dk önce";
+    if (h < 48) return Math.round(h) + " sa önce";
+    return Math.round(h / 24) + " gün önce";
+  }
+  function isNew(p) { return p.added_at > visit.seen; }
+
+  // ---- staleness: never present old data as current ----
+  function staleness() {
+    var problems = [], limit = (data.config && data.config.stale_after_hours || 24) * 3600000;
+    if (!data.generated_at || Date.now() - Date.parse(data.generated_at) > limit)
+      problems.push("Toplama " + (data.generated_at ? ago(data.generated_at) : "hiç") + " çalıştı. Veri güncel değil.");
+    Object.keys(data.sources || {}).forEach(function (k) {
+      var s = data.sources[k], name = SOURCE_LABEL[k] || k;
+      if (!s.last_success) problems.push(name + ": henüz hiç başarılı tarama yok.");
+      else if (Date.now() - Date.parse(s.last_success) > limit)
+        problems.push(name + ": son başarılı tarama " + ago(s.last_success) + ". Bu kaynaktaki makaleler eksik olabilir.");
+      if (!s.ok) {
+        // Short reason here ("HTTP 503 (4 deneme)"); the full messages are in the footer.
+        var reasons = (s.errors || []).map(function (e) { return e.split(" -> ").pop(); })
+          .filter(function (r, i, a) { return a.indexOf(r) === i; });
+        problems.push(name + ": son denemede hata (" + reasons.join("; ") + "). Ayrıntı sayfanın altında.");
+      }
+    });
+    return problems;
+  }
+  function showBanner(problems) {
+    document.getElementById("banner").innerHTML = problems.length
+      ? '<div class="banner" role="alert">⚠ Veri eski ya da eksik olabilir<ul>' +
+        problems.map(function (p) { return "<li>" + esc(p) + "</li>"; }).join("") + "</ul></div>"
+      : "";
+  }
+
+  // ---- filters ----
+  function matches(p) {
+    if (state.fields.length && !p.fields.some(function (f) { return state.fields.indexOf(f) >= 0; })) return false;
+    var m = marks[p.id];
+    if (state.status === "new" && !isNew(p)) return false;
+    if (state.status === "unread" && m === "read") return false;
+    if (state.status === "later" && m !== "later") return false;
+    if (state.status === "read" && m !== "read") return false;
+    if (state.q) {
+      var hay = (p.title + " " + p.abstract + " " + (p.authors || []).join(" ")).toLocaleLowerCase("tr");
+      var words = state.q.toLocaleLowerCase("tr").split(/\s+/).filter(Boolean);
+      for (var i = 0; i < words.length; i++) if (hay.indexOf(words[i]) < 0) return false;
+    }
+    return true;
+  }
+
+  function card(p) {
+    var m = marks[p.id];
+    var authors = p.authors || [];
+    var a = authors.slice(0, 6).join(", ") + (authors.length > 6 ? " +" + (authors.length - 6) : "");
+    var src = p.source === "biorxiv" ? "bioRxiv" : "arXiv " + esc(p.primary_category || "");
+    return '<article class="paper' + (m === "read" ? " read" : "") + '" data-id="' + esc(p.id) + '">' +
+      '<h2><a href="' + esc(p.abs_url) + '" target="_blank" rel="noopener">' + esc(p.title) + "</a></h2>" +
+      '<div class="authors">' + esc(a) + "</div>" +
+      '<div class="meta">' +
+        (isNew(p) ? '<span class="badge-new">yeni</span>' : "") +
+        (m === "later" ? '<span class="badge-later">sonra oku</span>' : "") +
+        p.fields.map(function (f) { return '<span class="tag">' + esc(f) + "</span>"; }).join("") +
+        '<span class="src">' + src + " · " + esc(p.date) + (p.version > 1 ? " · v" + p.version : "") + "</span>" +
+        (p.hf_upvotes != null ? '<span class="up" title="Hugging Face Daily Papers oyu">▲ ' + p.hf_upvotes + "</span>" : "") +
+      "</div>" +
+      '<details><summary>Özet</summary><p class="abstract"></p></details>' +
+      '<div class="actions">' +
+        '<a href="' + esc(p.abs_url) + '" target="_blank" rel="noopener">Özet sayfası</a>' +
+        '<a href="' + esc(p.pdf_url) + '" target="_blank" rel="noopener">PDF</a>' +
+        '<button type="button" data-mark="read" aria-pressed="' + (m === "read") + '">' + (m === "read" ? "✓ Okudum" : "Okudum") + "</button>" +
+        '<button type="button" data-mark="later" aria-pressed="' + (m === "later") + '">' + (m === "later" ? "✓ Sonra oku" : "Sonra oku") + "</button>" +
+      "</div></article>";
+  }
+
+  function render() {
+    var list = papers.filter(matches);
+    var html = [], day = null, perDay = {};
+    list.forEach(function (p) { perDay[p.date] = (perDay[p.date] || 0) + 1; });
+    list.slice(0, state.shown).forEach(function (p) {
+      if (p.date !== day) { day = p.date; html.push('<h3 class="day">' + esc(fmtDay(day)) + " <span>· " + perDay[day] + " makale</span></h3>"); }
+      html.push(card(p));
+    });
+    if (!list.length) html.push('<p class="empty">Bu süzgeçle eşleşen makale yok.</p>');
+    if (list.length > state.shown) html.push('<button class="more" id="more" type="button">Daha fazla göster (' + (list.length - state.shown) + " kaldı)</button>");
+    document.getElementById("list").innerHTML = html.join("");
+    var newCount = papers.filter(isNew).length;
+    document.getElementById("count").textContent = list.length + " / " + papers.length + " makale" + (newCount ? " · " + newCount + " yeni" : "");
+  }
+
+  function renderFields() {
+    var names = (data.config && data.config.fields) || [];
+    var counts = {};
+    papers.forEach(function (p) { p.fields.forEach(function (f) { counts[f] = (counts[f] || 0) + 1; }); });
+    document.getElementById("fields").innerHTML =
+      names.map(function (n) {
+        return '<button class="chip" type="button" data-field="' + esc(n) + '" aria-pressed="' + (state.fields.indexOf(n) >= 0) + '">' +
+          esc(n) + " (" + (counts[n] || 0) + ")</button>";
+      }).join("") + '<span class="count" id="count"></span>';
+  }
+
+  function renderFooter() {
+    var limit = (data.config.stale_after_hours || 24) * 3600000;
+    var rows = Object.keys(data.sources || {}).map(function (k) {
+      var s = data.sources[k];
+      var stale = !s.last_success || Date.now() - Date.parse(s.last_success) > limit || !s.ok;
+      return "<tr><td>" + esc(SOURCE_LABEL[k] || k) + "</td>" +
+        '<td class="' + (stale ? "stale" : "fresh") + '">' + (s.last_success ? esc(fmtTime(s.last_success)) + " (" + esc(ago(s.last_success)) + ")" : "hiç") +
+        (s.ok ? "" : " — hata") + "</td>" +
+        "<td>" + (s.fetched == null ? "—" : s.fetched) + "</td><td>" + s.on_board + "</td></tr>" +
+        (s.ok ? "" : '<tr><td colspan="4" class="err">' + (s.errors || []).map(esc).join("<br>") + "</td></tr>");
+    }).join("");
+    document.getElementById("footer").innerHTML =
+      '<div class="table-wrap"><table><thead><tr><th>Kaynak</th><th>Son başarılı tarama</th><th>Son taramada eşleşen</th><th>Panoda</th></tr></thead><tbody>' +
+      rows + "</tbody></table></div>" +
+      "<p>Son çalıştırma: " + esc(fmtTime(data.generated_at)) + ". Makaleler yalnızca kaynakların resmî API'lerinden gelir; son " +
+      esc(data.config.history_days) + " gün tutulur. \"Yeni\" ve okuma işaretleri yalnızca bu tarayıcıda saklanır.</p>";
+  }
+
+  // ---- events ----
+  var qTimer;
+  document.getElementById("q").addEventListener("input", function (e) {
+    clearTimeout(qTimer);
+    qTimer = setTimeout(function () { state.q = e.target.value.trim(); state.shown = PAGE; render(); }, 150);
+  });
+  document.getElementById("status").addEventListener("change", function (e) { state.status = e.target.value; state.shown = PAGE; render(); });
+  document.getElementById("seen").addEventListener("click", function () {
+    visit.seen = new Date().toISOString(); save("mp.visit", visit); render();
+  });
+  document.getElementById("fields").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-field]"); if (!b) return;
+    var f = b.getAttribute("data-field"), i = state.fields.indexOf(f);
+    if (i >= 0) state.fields.splice(i, 1); else state.fields.push(f);
+    b.setAttribute("aria-pressed", i < 0);
+    state.shown = PAGE; render();
+  });
+  var byId = {};
+  document.getElementById("list").addEventListener("click", function (e) {
+    if (e.target.id === "more") { state.shown += PAGE; render(); return; }
+    var b = e.target.closest("[data-mark]"); if (!b) return;
+    var id = b.closest(".paper").getAttribute("data-id"), m = b.getAttribute("data-mark");
+    if (marks[id] === m) delete marks[id]; else marks[id] = m;
+    save("mp.marks", marks); render();
+  });
+  // Abstracts are put into the page only when opened: thousands of them would slow phones down.
+  document.getElementById("list").addEventListener("toggle", function (e) {
+    var d = e.target; if (!d.open) return;
+    var p = byId[d.closest(".paper").getAttribute("data-id")], el = d.querySelector(".abstract");
+    if (p && !el.textContent) el.textContent = p.abstract || "Özet yok.";
+  }, true);
+
+  fetch("data/papers.json", { cache: "no-store" })
+    .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+    .then(function (d) {
+      data = d; papers = d.papers || [];
+      // Newest day first; within a day the most upvoted (Hugging Face) first, then a fixed order.
+      papers.sort(function (a, b) {
+        if (a.date !== b.date) return a.date < b.date ? 1 : -1;
+        var ua = a.hf_upvotes == null ? -1 : a.hf_upvotes, ub = b.hf_upvotes == null ? -1 : b.hf_upvotes;
+        if (ua !== ub) return ub - ua;
+        return a.id < b.id ? 1 : a.id > b.id ? -1 : 0;
+      });
+      papers.forEach(function (p) { byId[p.id] = p; });
+      // Forget marks of papers that left the board, so storage does not grow forever.
+      Object.keys(marks).forEach(function (id) { if (!byId[id]) delete marks[id]; });
+      save("mp.marks", marks);
+      document.getElementById("sub").textContent = "Son güncelleme " + fmtTime(d.generated_at) + " (" + ago(d.generated_at) + ")";
+      showBanner(staleness());
+      renderFields(); render(); renderFooter();
+      // A tab left open for days must still notice that its data has aged.
+      function recheck() { showBanner(staleness()); renderFooter(); }
+      setInterval(recheck, 10 * 60 * 1000);
+      document.addEventListener("visibilitychange", function () { if (!document.hidden) recheck(); });
+    })
+    .catch(function (err) {
+      document.getElementById("sub").textContent = "";
+      showBanner(["Veri dosyası yüklenemedi (" + err.message + "). Gösterilecek güncel veri yok."]);
+    });
+})();
+</script>
+</body>
+</html>
