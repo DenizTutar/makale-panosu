@@ -12,7 +12,7 @@
   "history_days": 30,
   "stale_after_hours": 26
  },
- "generated_at": "2026-11-29T11:30:57Z",
+ "generated_at": "2026-11-29T11:54:43Z",
  "papers": [
   {
    "abs_url": "https://www.biorxiv.org/content/10.64898/2026.11.27.769638v1",
@@ -9658,7 +9658,7 @@
     "Yapay zekâ"
    ],
    "hf_date": "2026-11-24",
-   "hf_upvotes": 46,
+   "hf_upvotes": 47,
    "id": "arxiv:2611.29338",
    "pdf_url": "https://arxiv.org/pdf/2611.29338",
    "primary_category": "cs.RO",
@@ -61583,25 +61583,25 @@
  "sources": {
   "arxiv": {
    "errors": [],
-   "fetched": 1356,
-   "last_attempt": "2026-11-29T11:30:57Z",
-   "last_success": "2026-11-29T11:30:57Z",
+   "fetched": 329,
+   "last_attempt": "2026-11-29T11:54:43Z",
+   "last_success": "2026-11-29T11:54:43Z",
    "ok": true,
    "on_board": 1948
   },
   "biorxiv": {
    "errors": [],
-   "fetched": 361,
-   "last_attempt": "2026-11-29T11:30:57Z",
-   "last_success": "2026-11-29T11:30:57Z",
+   "fetched": 124,
+   "last_attempt": "2026-11-29T11:54:43Z",
+   "last_success": "2026-11-29T11:54:43Z",
    "ok": true,
    "on_board": 261
   },
   "huggingface": {
    "errors": [],
-   "fetched": 440,
-   "last_attempt": "2026-11-29T11:30:57Z",
-   "last_success": "2026-11-29T11:30:57Z",
+   "fetched": 159,
+   "last_attempt": "2026-11-29T11:54:43Z",
+   "last_success": "2026-11-29T11:54:43Z",
    "ok": true,
    "on_board": 393
   }
@@ -61611,64 +61611,64 @@
    "error": null,
    "fetched": 28,
    "field": "Biyoloji",
-   "last_attempt": "2026-11-29T11:30:57Z",
-   "last_success": "2026-11-29T11:30:57Z",
+   "last_attempt": "2026-11-29T11:54:43Z",
+   "last_success": "2026-11-29T11:54:43Z",
    "source": "arxiv"
   },
   "arxiv:39801944b468": {
    "error": null,
    "fetched": 48,
    "field": "Matematik",
-   "last_attempt": "2026-11-29T11:30:57Z",
-   "last_success": "2026-11-29T11:30:57Z",
+   "last_attempt": "2026-11-29T11:54:43Z",
+   "last_success": "2026-11-29T11:54:43Z",
    "source": "arxiv"
   },
   "arxiv:70e7ca11bc2f": {
    "error": null,
-   "fetched": 682,
+   "fetched": 144,
    "field": "Yazılım mühendisliği",
-   "last_attempt": "2026-11-29T11:30:57Z",
-   "last_success": "2026-11-29T11:30:57Z",
+   "last_attempt": "2026-11-29T11:54:43Z",
+   "last_success": "2026-11-29T11:54:43Z",
    "source": "arxiv"
   },
   "arxiv:7fb2496cdc49": {
    "error": null,
-   "fetched": 493,
+   "fetched": 85,
    "field": "İnsan-bilgisayar etkileşimi",
-   "last_attempt": "2026-11-29T11:30:57Z",
-   "last_success": "2026-11-29T11:30:57Z",
+   "last_attempt": "2026-11-29T11:54:43Z",
+   "last_success": "2026-11-29T11:54:43Z",
    "source": "arxiv"
   },
   "arxiv:d5fce18c7ae9": {
    "error": null,
-   "fetched": 144,
+   "fetched": 34,
    "field": "Programlama dilleri",
-   "last_attempt": "2026-11-29T11:30:57Z",
-   "last_success": "2026-11-29T11:30:57Z",
+   "last_attempt": "2026-11-29T11:54:43Z",
+   "last_success": "2026-11-29T11:54:43Z",
    "source": "arxiv"
   },
   "biorxiv:fd37dbf54d39": {
    "error": null,
-   "fetched": 387,
+   "fetched": 128,
    "field": "Biyoloji",
-   "last_attempt": "2026-11-29T11:30:57Z",
-   "last_success": "2026-11-29T11:30:57Z",
+   "last_attempt": "2026-11-29T11:54:43Z",
+   "last_success": "2026-11-29T11:54:43Z",
    "source": "biorxiv"
   },
   "huggingface:2c7bdf8dd91d": {
    "error": null,
-   "fetched": 440,
+   "fetched": 159,
    "field": "Yapay zekâ",
-   "last_attempt": "2026-11-29T11:30:57Z",
-   "last_success": "2026-11-29T11:30:57Z",
+   "last_attempt": "2026-11-29T11:54:43Z",
+   "last_success": "2026-11-29T11:54:43Z",
    "source": "huggingface"
   },
   "huggingface:c3ef818a6f6b": {
    "error": null,
-   "fetched": 101,
+   "fetched": 30,
    "field": "Derin öğrenme",
-   "last_attempt": "2026-11-29T11:30:57Z",
-   "last_success": "2026-11-29T11:30:57Z",
+   "last_attempt": "2026-11-29T11:54:43Z",
+   "last_success": "2026-11-29T11:54:43Z",
    "source": "huggingface"
   }
  }
